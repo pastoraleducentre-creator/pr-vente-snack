@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🍟 Prévente Snack</title>
+
+    <!-- ===== STYLE ===== -->
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            width: 100%;
+            border-radius: 30px;
+            padding: 35px 28px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(255, 200, 200, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            color: #2d3436;
+            font-weight: 800;
+        }
+
+        .header .emoji-big {
+            font-size: 2.5em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .header .subtitle {
+            color: #636e72;
+            font-size: 0.95em;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #2d3436;
+            margin-bottom: 6px;
+            font-size: 0.95em;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #eee;
+            border-radius: 14px;
+            font-size: 1em;
+            transition: 0.25s;
+            background: #fafafa;
+            color: #2d3436;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #e17055;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(225, 112, 85, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 12px 20px;
+            border: 2px solid #eee;
+            border-radius: 14px;
+            transition: 0.2s;
+            background: #fafafa;
+            font-size: 0.95em;
+            margin: 0;
+            flex: 1 1 auto;
+        }
+
+        .radio-group input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #e17055;
+            margin: 0;
+            flex-shrink: 0;
+            -webkit-appearance: radio;
+            appearance: radio;
+        }
+
+        .radio-group label:has(input:checked) {
+            border-color: #e17055;
+            background: #fef0ed;
+            box-shadow: 0 0 0 3px rgba(225, 112, 85, 0.1);
+        }
+
+        .radio-group label:hover {
+            border-color: #fab1a0;
+            background: #fdf5f3;
+        }
+
+        .badge-info {
+            background: #f8f9fa;
+            padding: 14px 18px;
+            border-radius: 14px;
+            margin-top: 8px;
+            border-left: 4px solid #e17055;
+            font-size: 0.9em;
+            color: #636e72;
+        }
+
+        .badge-info strong {
+            color: #2d3436;
+        }
+
+        .badge-info .tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .badge-info .tags span {
+            background: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            border: 1px solid #eee;
+            font-size: 0.85em;
+        }
+
+        .total-box {
+            background: #2d3436;
+            color: white;
+            padding: 18px 22px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0 25px;
+            font-size: 1.1em;
+        }
+
+        .total-box .montant {
+            font-size: 2em;
+            font-weight: 700;
+            color: #fdcb6e;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 17px;
+            background: #e17055;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.15em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background: #d63031;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(225, 112, 85, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        #message {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        #message.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        #message.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 0.8em;
+            color: #b2bec3;
+            border-top: 1px solid #eee;
+            padding-top: 18px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 22px 16px;
+            }
+
+            .header h1 {
+                font-size: 1.6em;
+            }
+
+            .radio-group label {
+                padding: 10px 14px;
+                font-size: 0.9em;
+            }
+
+            .total-box {
+                flex-direction: column;
+                gap: 6px;
+                text-align: center;
+            }
+
+            .total-box .montant {
+                font-size: 1.6em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="emoji-big">🍟🥪</div>
+            <h1>Prévente Snack</h1>
+            <p class="subtitle">📋 Frites · Sandwiches · Commandez en 2 clics</p>
+        </div>
+
+        <!-- FORMULAIRE -->
+        <form id="commandeForm">
+
+            <!-- Nom -->
+            <div class="form-group">
+                <label for="nom">👤 Votre nom</label>
+                <input type="text" id="nom" placeholder="Ex: Jean Dupont" required />
+            </div>
+
+            <!-- Type de produit -->
+            <div class="form-group">
+                <label>🍽️ Choisissez votre produit</label>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="type" value="frite" checked />
+                        🍟 Frites
+                    </label>
+                    <label>
+                        <input type="radio" name="type" value="sandwich" />
+                        🥪 Sandwich
+                    </label>
+                </div>
+            </div>
+
+            <!-- Sélection article -->
+            <div class="form-group">
+                <label for="article">📦 Sélectionnez l'article</label>
+                <select id="article">
+                    <option value="Frites">🍟 Frites (taille unique)</option>
+                </select>
+                <div style="margin-top:5px;font-size:0.85em;color:#e17055;font-weight:600;" id="prixAffichage">
+                    💰 3.50 €
+                </div>
+            </div>
+
+            <!-- Infos frites -->
+            <div class="badge-info" id="fritesInfo">
+                <strong>🍟 Frites</strong> — taille unique
+                <div class="tags">
+                    <span>📏 Unique</span>
+                    <span>🧂 Sel & poivre</span>
+                    <span>🚫 Sans sauce</span>
+                </div>
+            </div>
+
+            <!-- Quantité -->
+            <div class="form-group">
+                <label for="quantite">🔢 Quantité</label>
+                <input type="number" id="quantite" min="1" max="99" value="1" />
+            </div>
+
+            <!-- Total -->
+            <div class="total-box">
+                <span>💰 Total</span>
+                <span class="montant" id="totalAffichage">3.50 €</span>
+            </div>
+
+            <!-- Bouton -->
+            <button type="button" class="btn" id="btnCommander">
+                ✅ Commander
+            </button>
+
+            <div id="message"></div>
+        </form>
+
+        <div class="footer">
+            📱 Fonctionne sur ordinateur, tablette et mobile
+        </div>
+    </div>
+
+    <!-- ============================================= -->
+    <!-- JAVASCRIPT - CONFIGURATION À MODIFIER         -->
+    <!-- ============================================= -->
+    <script>
+        // =============================================
+        // 🔑 CONFIGURATION SUPABASE - À MODIFIER ICI
+        // =============================================
+        const SUPABASE_URL = "https://rogsjsoubksashgmoakn.supabase.co/rest/v1/";
+        const SUPABASE_ANON_KEY = "sb_publishable_3CngCOMsCM3IgK89zq5vBg_LMSLYcAh";
+
+        // =============================================
+        // PRIX DES PRODUITS
+        // =============================================
+        const PRIX = {
+            frite: 3.50,
+            thonMayo: 5.50,
+            usa: 6.00,
+            fromage: 4.50,
+            jambon: 5.00
+        };
+
+        const ARTICLES_SANDWICH = [
+            { value: 'thonMayo', label: '🥫 Thon mayo — 5.50 €' },
+            { value: 'usa', label: '🍔 USA — 6.00 €' },
+            { value: 'fromage', label: '🧀 Fromage — 4.50 €' },
+            { value: 'jambon', label: '🥓 Jambon — 5.00 €' }
+        ];
+
+        // =============================================
+        // ÉLÉMENTS DOM
+        // =============================================
+        const nomInput = document.getElementById('nom');
+        const typeRadios = document.querySelectorAll('input[name="type"]');
+        const articleSelect = document.getElementById('article');
+        const prixAffichage = document.getElementById('prixAffichage');
+        const quantiteInput = document.getElementById('quantite');
+        const totalAffichage = document.getElementById('totalAffichage');
+        const btnCommander = document.getElementById('btnCommander');
+        const messageDiv = document.getElementById('message');
+        const fritesInfo = document.getElementById('fritesInfo');
+
+        // =============================================
+        // FONCTIONS
+        // =============================================
+
+        // Mise à jour du select des articles
+        function updateArticleOptions() {
+            const type = document.querySelector('input[name="type"]:checked').value;
+            articleSelect.innerHTML = '';
+
+            if (type === 'frite') {
+                const opt = document.createElement('option');
+                opt.value = 'Frites';
+                opt.textContent = '🍟 Frites (taille unique)';
+                articleSelect.appendChild(opt);
+                fritesInfo.style.display = 'block';
+            } else {
+                ARTICLES_SANDWICH.forEach(a => {
+                    const opt = document.createElement('option');
+                    opt.value = a.value;
+                    opt.textContent = a.label;
+                    articleSelect.appendChild(opt);
+                });
+                fritesInfo.style.display = 'none';
+            }
+            updatePrixTotal();
+        }
+
+        // Calcul et affichage du total
+        function updatePrixTotal() {
+            const type = document.querySelector('input[name="type"]:checked').value;
+            const article = articleSelect.value;
+            const quantite = parseInt(quantiteInput.value) || 1;
+
+            let prixUnitaire = 0;
+            if (type === 'frite') {
+                prixUnitaire = PRIX.frite;
+            } else {
+                prixUnitaire = PRIX[article] || 0;
+            }
+
+            const total = prixUnitaire * quantite;
+            prixAffichage.textContent = `💰 ${prixUnitaire.toFixed(2)} €`;
+            totalAffichage.textContent = `${total.toFixed(2)} €`;
+        }
+
+        // Afficher un message
+        function afficherMessage(texte, type) {
+            messageDiv.textContent = texte;
+            messageDiv.className = type;
+            messageDiv.style.display = 'block';
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 6000);
+        }
+
+        // Envoyer la commande vers Supabase
+        async function envoyerCommande() {
+            const nom = nomInput.value.trim();
+            if (!nom) {
+                afficherMessage('Veuillez entrer votre nom.', 'error');
+                return;
+            }
+
+            const type = document.querySelector('input[name="type"]:checked').value;
+            const article = articleSelect.value;
+            const quantite = parseInt(quantiteInput.value) || 1;
+
+            let prixUnitaire = 0;
+            let libelleArticle = '';
+
+            if (type === 'frite') {
+                prixUnitaire = PRIX.frite;
+                libelleArticle = 'Frites';
+            } else {
+                prixUnitaire = PRIX[article] || 0;
+                const found = ARTICLES_SANDWICH.find(a => a.value === article);
+                libelleArticle = found ? found.label.split('—')[0].trim() : article;
+            }
+
+            const total = prixUnitaire * quantite;
+            const typeLabel = type === 'frite' ? 'Frites' : 'Sandwich';
+
+            // Données à envoyer
+            const data = {
+                nom: nom,
+                type: typeLabel,
+                article: libelleArticle,
+                quantite: quantite,
+                total: total
+            };
+
+            btnCommander.disabled = true;
+            btnCommander.textContent = '⏳ Envoi...';
+
+            try {
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/commandes`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    afficherMessage('✅ Commande enregistrée avec succès !', 'success');
+                    nomInput.value = '';
+                    quantiteInput.value = 1;
+                    updatePrixTotal();
+                } else {
+                    const error = await response.text();
+                    afficherMessage('❌ Erreur : ' + error, 'error');
+                }
+            } catch (err) {
+                afficherMessage('❌ Erreur réseau : ' + err.message, 'error');
+            } finally {
+                btnCommander.disabled = false;
+                btnCommander.textContent = '✅ Commander';
+            }
+        }
+
+        // =============================================
+        // ÉVÉNEMENTS
+        // =============================================
+
+        typeRadios.forEach(radio => {
+            radio.addEventListener('change', updateArticleOptions);
+        });
+
+        articleSelect.addEventListener('change', updatePrixTotal);
+        quantiteInput.addEventListener('input', updatePrixTotal);
+
+        btnCommander.addEventListener('click', envoyerCommande);
+
+        // Touche Entrée pour valider
+        document.getElementById('commandeForm').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                btnCommander.click();
+            }
+        });
+
+        // Initialisation
+        updateArticleOptions();
+    </script>
+</body>
+</html>
